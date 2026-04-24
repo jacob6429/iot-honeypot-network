@@ -1,0 +1,12 @@
+version: '3'
+services:
+  medical-gateway:
+    image: cowrie/cowrie:latest
+    container_name: iot-honeypot
+    ports:
+      - "2222:2222"  # Simulation for SSH
+      - "2223:2223"  # Simulation for Telnet
+    volumes:
+      - ./data/logs:/cowrie/var/log/cowrie
+      - ./data/downloads:/cowrie/var/lib/cowrie/downloads
+    restart: always
